@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>toebarn</title>
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      background-image: url('space.png');
+      background-repeat: repeat;
+      background-size: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #scene {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #toe {
+      position: absolute;
+      max-width: 400px;
+      max-height: 400px;
+      width: auto;
+      height: auto;
+      opacity: 0;
+      transform: scale(0.85);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    #toe.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    #barn {
+      position: relative;
+      max-width: 400px;
+      max-height: 400px;
+      width: auto;
+      height: auto;
+      cursor: pointer;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      user-select: none;
+      z-index: 1;
+    }
+
+    #barn:hover {
+      transform: scale(1.03);
+      filter: brightness(1.1);
+    }
+
+    #barn.gone {
+      opacity: 0;
+      transform: scale(0.7) rotate(-4deg);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="scene">
+    <img id="toe" src="toe.png" alt="toe" draggable="false">
+    <img id="barn" src="barn.png" alt="barn" draggable="false">
+  </div>
+
+  <script>
+    const barn = document.getElementById('barn');
+    const toe = document.getElementById('toe');
+
+    barn.addEventListener('click', () => {
+      barn.classList.add('gone');
+      // slight delay so toe appears as barn fades
+      setTimeout(() => {
+        toe.classList.add('visible');
+      }, 150);
+    });
+  </script>
+</body>
+</html>
